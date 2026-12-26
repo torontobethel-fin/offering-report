@@ -16,6 +16,8 @@ h1 { font-size: 1.6rem; margin: 0; }
 header p { margin: .2rem 0 0; color: #465665; }
 h2 { font-size: 1.2rem; margin: 0 0 .5rem; }
 
+.toolbar { display: flex; justify-content: flex-end; flex-wrap: wrap; gap: .6rem; margin-bottom: 1rem; }
+
 section { background: #fff; border: 1px solid #d3dae0; border-radius: 10px; padding: 1rem 1.2rem; margin-bottom: 1rem; }
 label { font-weight: 600; }
 .hint { margin: 0 0 .8rem; }
@@ -99,11 +101,16 @@ button {
 }
 button:hover { background: #094a8c; }
 button:disabled { opacity: .6; cursor: wait; }
+button.small { min-height: 2.4rem; padding: .3rem .9rem; font-size: .95rem; }
 button.secondary { background: #fff; color: #0b4a8c; }
+button.secondary:hover { background: #e8f1fa; }
 
 dialog { max-width: 36rem; border: 0; border-radius: 12px; padding: 1.5rem; color: inherit; }
 dialog::backdrop { background: rgb(0 0 0 / .5); }
-.dialog-buttons { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: .8rem; }
+#login-dialog { width: 26rem; max-width: 92vw; }
+#login-dialog::backdrop { background: #f3f5f7; }
+#login-dialog label { display: block; margin-bottom: .3rem; }
+.dialog-buttons { margin-top: 1rem; display: flex; flex-wrap: wrap; justify-content: flex-end; gap: .8rem; }
 
 @media (max-width: 560px) {
   html { font-size: 17px; }

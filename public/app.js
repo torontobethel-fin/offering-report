@@ -74,12 +74,79 @@ function askAboutDuplicate(date, existing) {
   });
 }
 
-async function send(values) {
-  const response = await fetch('/api/offerings', {
+const UNREACHABLE = '서버에 연결하지 못했습니다. 인터넷 연결을 확인하고 다시 시도하세요. / ' +
+  'Could not reach the server. Check the internet connection and try again.';
+const SERVER_PROBLEM = '서버에 문제가 있습니다. 잠시 후 다시 시도하고, 계속되면 담당자에게 알려 주세요. / ' +
+  'The server has a problem. Try again shortly, and tell the person in charge if it continues.';
+const NOT_SAVED = '저장이 확인되지 않았습니다. 입력한 내용은 그대로 있습니다. / ' +
+  'Saving was not confirmed. Your entries are still here. ';
+
+function post(url, body) {
+  return fetch(url, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify(values),
+    body: JSON.stringify(body),
   });
+}
+
+// Shows the sign-in box and resolves once the password is accepted.
+let signingIn = null;
+function signIn() {
+  signingIn ??= new Promise((resolve) => {
+    let signedIn = false;
+    const showError = (text) => {
+      $('login-error').textContent = text;
+      $('login-error').hidden = !text;
+    };
+    $('login-form').onsubmit = async (event) => {
+      event.preventDefault();
+      if ($('login-submit').disabled) return;
+      $('login-submit').disabled = true;
+      showError('');
+      try {
+        const { status } = await post('/api/login', { password: $('password').value });
+        if (status === 200) {
+          signedIn = true;
+          $('login-dialog').close();
+          resolve();
+          return;
+        }
+        if (status === 401) showError('비밀번호가 맞지 않습니다. / The password is not correct.');
+        else if (status === 429) showError('시도 횟수가 너무 많습니다. 15분 후 다시 시도하세요. / Too many attempts. Try again in 15 minutes.');
+        else showError(SERVER_PROBLEM);
+      } catch {
+        showError(UNREACHABLE);
+      } finally {
+        $('login-submit').disabled = false;
+      }
+      $('password').select();
+    };
+    $('login-dialog').onclose = () => {
+      $('password').value = '';
+      // Some browsers close a dialog on a second Esc press; stay signed out.
+      if (!signedIn) $('login-dialog').showModal();
+    };
+    $('login-dialog').oncancel = (event) => event.preventDefault();
+    showError('');
+    $('login-dialog').showModal();
+    $('password').focus();
+  }).finally(() => { signingIn = null; });
+  return signingIn;
+}
+
+// Runs a request, asking for the password first if the session has ended.
+// What was typed in the form stays in place meanwhile.
+async function withSignIn(request) {
+  let response = await request();
+  while (response.status === 401) {
+    await signIn();
+    response = await request();
+  }
+  return response;
+}
+
+async function send(values) {
+  const response = await withSignIn(() => post('/api/offerings', values));
   return { status: response.status, body: await response.json() };
 }
 
@@ -110,14 +177,10 @@ async function submit() {
       showErrors(result.body.errors);
       focusFirstError(result.body.errors);
     } else {
-      showMessage('failure',
-        '저장하지 못했습니다. CSV 파일이 Excel에서 열려 있으면 닫고 다시 제출하세요. 입력한 내용은 그대로 있습니다. / ' +
-        'Not saved. If the CSV file is open in Excel, close it and submit again. Your entries are still here.');
+      showMessage('failure', NOT_SAVED + SERVER_PROBLEM);
     }
   } catch {
-    showMessage('failure',
-      '앱에서 응답이 없습니다. 앱이 켜져 있는지 확인한 뒤 다시 제출하세요. 입력한 내용은 그대로 있습니다. / ' +
-      'No response from the app. Check that it is running, then submit again. Your entries are still here.');
+    showMessage('failure', NOT_SAVED + UNREACHABLE);
   } finally {
     saving = false;
     submitButton.disabled = false;
@@ -125,6 +188,48 @@ async function submit() {
   }
 }
 
+async function download() {
+  $('download').disabled = true;
+  message.hidden = true;
+  try {
+    const response = await withSignIn(() => fetch('/api/offerings.csv'));
+    if (!response.ok) return showMessage('failure', SERVER_PROBLEM);
+    const link = document.createElement('a');
+    link.href = URL.createObjectURL(await response.blob());
+    link.download = `offerings-${today()}.csv`;
+    link.click();
+    setTimeout(() => URL.revokeObjectURL(link.href), 60000);
+  } catch {
+    showMessage('failure', UNREACHABLE);
+  } finally {
+    $('download').disabled = false;
+  }
+}
+
+async function signOut() {
+  if (saving) return;
+  try {
+    const response = await post('/api/logout', {});
+    if (!response.ok) return showMessage('failure', SERVER_PROBLEM);
+  } catch {
+    return showMessage('failure', UNREACHABLE);
+  }
+  message.hidden = true;
+  resetForm();
+  await signIn();
+}
+
+async function checkSession() {
+  try {
+    const response = await withSignIn(() => fetch('/api/session'));
+    if (!response.ok) showMessage('failure', SERVER_PROBLEM);
+  } catch {
+    showMessage('failure', UNREACHABLE);
+  }
+}
+
+$('download').addEventListener('click', download);
+$('logout').addEventListener('click', signOut);
 form.addEventListener('input', refresh);
 form.addEventListener('submit', (event) => event.preventDefault());
 submitButton.addEventListener('click', submit);
@@ -146,3 +251,4 @@ form.addEventListener('keydown', (event) => {
 });
 
 resetForm();
+checkSession();

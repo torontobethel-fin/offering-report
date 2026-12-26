@@ -14,6 +14,11 @@
       <p lang="en">The Toronto Bethel Evangelical Church – Offering Count</p>
     </header>
 
+    <nav class="toolbar">
+      <button id="download" type="button" class="secondary small">CSV 내려받기 / Download CSV</button>
+      <button id="logout" type="button" class="secondary small">로그아웃 / Sign out</button>
+    </nav>
+
     <div id="message" class="message" role="status" tabindex="-1" hidden></div>
 
     <form id="offering-form" novalidate>
@@ -112,6 +117,18 @@
       <button id="duplicate-cancel" type="button" class="secondary">취소 / Cancel</button>
       <button id="duplicate-confirm" type="button">추가로 저장 / Save another</button>
     </div>
+  </dialog>
+
+  <dialog id="login-dialog" aria-labelledby="login-title">
+    <form id="login-form">
+      <h2 id="login-title">로그인 / Sign in</h2>
+      <label for="password">비밀번호 / Password</label>
+      <input id="password" type="password" autocomplete="current-password" required aria-describedby="login-error">
+      <p class="error" id="login-error" role="alert" hidden></p>
+      <div class="dialog-buttons">
+        <button id="login-submit" type="submit">로그인 / Sign in</button>
+      </div>
+    </form>
   </dialog>
 
   <script src="offering.js"></script>
