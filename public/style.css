@@ -1,0 +1,112 @@
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+
+html { font-size: 20px; scroll-padding: 1rem 0 9rem; }
+body {
+  margin: 0;
+  background: #f3f5f7;
+  color: #1b2733;
+  font-family: -apple-system, "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", "Segoe UI", sans-serif;
+  line-height: 1.45;
+}
+main { max-width: 860px; margin: 0 auto; padding: 1.2rem 1rem 0; }
+
+header { text-align: center; margin-bottom: 1rem; }
+h1 { font-size: 1.6rem; margin: 0; }
+header p { margin: .2rem 0 0; color: #465665; }
+h2 { font-size: 1.2rem; margin: 0 0 .5rem; }
+
+section { background: #fff; border: 1px solid #d3dae0; border-radius: 10px; padding: 1rem 1.2rem; margin-bottom: 1rem; }
+label { font-weight: 600; }
+.hint { margin: 0 0 .8rem; }
+.required { color: #b3261e; font-weight: 400; }
+.optional { color: #465665; font-weight: 400; }
+
+.field + .field { margin-top: 1rem; }
+.field label { display: block; margin-bottom: .3rem; }
+input {
+  width: 100%;
+  min-height: 2.8rem;
+  padding: .4rem .8rem;
+  border: 2px solid #7c8b99;
+  border-radius: 8px;
+  background: #fff;
+  color: inherit;
+  font: inherit;
+  font-size: 1.25rem;
+}
+input::placeholder { color: #8d99a4; }
+input[inputmode] { text-align: right; font-variant-numeric: tabular-nums; }
+input[aria-invalid="true"] { border-color: #b3261e; background: #fff5f4; }
+input:focus, button:focus-visible { outline: 4px solid #8fc0ee; outline-offset: 1px; border-color: #0b5cad; }
+
+.bill-row {
+  display: grid;
+  grid-template-columns: 4.2rem 1.2rem minmax(6rem, 12rem) 1fr;
+  align-items: center;
+  gap: .2rem .6rem;
+  margin-bottom: .6rem;
+}
+.bill-row label { font-size: 1.35rem; text-align: right; }
+.times { text-align: center; }
+.bill-row output { text-align: right; font-size: 1.25rem; font-variant-numeric: tabular-nums; }
+.bill-row .error { grid-column: 1 / -1; }
+.bills-total {
+  display: flex;
+  justify-content: space-between;
+  border-top: 2px solid #d3dae0;
+  padding-top: .7rem;
+  font-size: 1.25rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.error { color: #b3261e; font-weight: 600; margin: .3rem 0 0; font-size: .95rem; }
+
+.message { border-radius: 10px; padding: 1rem 1.2rem; margin-bottom: 1rem; font-weight: 600; font-size: 1.1rem; }
+.message.success { background: #e2f4e6; border: 2px solid #2b7a3d; color: #14532a; }
+.message.failure { background: #fdeceb; border: 2px solid #b3261e; color: #8c1d18; }
+
+.total-bar {
+  position: sticky;
+  bottom: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  background: #fff;
+  border: 2px solid #0b5cad;
+  border-bottom: 0;
+  border-radius: 12px 12px 0 0;
+  padding: .7rem 1.2rem;
+  box-shadow: 0 -4px 14px rgb(0 0 0 / .12);
+}
+.total-bar button { flex-shrink: 0; white-space: nowrap; }
+.total-label { font-weight: 600; }
+#total { display: block; font-size: 2.5rem; font-weight: 800; line-height: 1.15; color: #0b4a8c; font-variant-numeric: tabular-nums; }
+
+button {
+  min-height: 3.2rem;
+  padding: .5rem 1.6rem;
+  border: 2px solid #0b5cad;
+  border-radius: 10px;
+  background: #0b5cad;
+  color: #fff;
+  font: inherit;
+  font-size: 1.2rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+button:hover { background: #094a8c; }
+button:disabled { opacity: .6; cursor: wait; }
+button.secondary { background: #fff; color: #0b4a8c; }
+
+dialog { max-width: 36rem; border: 0; border-radius: 12px; padding: 1.5rem; color: inherit; }
+dialog::backdrop { background: rgb(0 0 0 / .5); }
+.dialog-buttons { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: .8rem; }
+
+@media (max-width: 560px) {
+  html { font-size: 17px; }
+  .bill-row { grid-template-columns: 3.4rem 1rem minmax(4.5rem, 1fr) minmax(6.5rem, 1fr); }
+  .total-bar { flex-wrap: wrap; }
+}

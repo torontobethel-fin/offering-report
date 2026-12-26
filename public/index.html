@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>토론토 벧엘 성결 교회 – 헌금 계수</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main>
+    <header>
+      <h1>토론토 벧엘 성결 교회 – 헌금 계수</h1>
+      <p lang="en">The Toronto Bethel Evangelical Church – Offering Count</p>
+    </header>
+
+    <div id="message" class="message" role="status" tabindex="-1" hidden></div>
+
+    <form id="offering-form" novalidate>
+      <section>
+        <div class="field">
+          <label for="date">날짜 / Date <span class="required">(필수 / required)</span></label>
+          <input id="date" name="date" type="date" required aria-describedby="date-error">
+          <p class="error" id="date-error" hidden></p>
+        </div>
+      </section>
+
+      <section>
+        <h2>지폐 / Bills</h2>
+        <p class="hint">금액이 아니라 <strong>지폐의 장수</strong>를 입력하세요. / Enter the <strong>number of bills</strong>, not the dollar amount.</p>
+        <div class="bill-row">
+          <label for="bill100">$100</label>
+          <span class="times" aria-hidden="true">×</span>
+          <input id="bill100" name="bill100" type="text" inputmode="numeric" autocomplete="off" placeholder="0" aria-describedby="bill100-error">
+          <output id="bill100-subtotal" for="bill100">$0.00</output>
+          <p class="error" id="bill100-error" hidden></p>
+        </div>
+        <div class="bill-row">
+          <label for="bill50">$50</label>
+          <span class="times" aria-hidden="true">×</span>
+          <input id="bill50" name="bill50" type="text" inputmode="numeric" autocomplete="off" placeholder="0" aria-describedby="bill50-error">
+          <output id="bill50-subtotal" for="bill50">$0.00</output>
+          <p class="error" id="bill50-error" hidden></p>
+        </div>
+        <div class="bill-row">
+          <label for="bill20">$20</label>
+          <span class="times" aria-hidden="true">×</span>
+          <input id="bill20" name="bill20" type="text" inputmode="numeric" autocomplete="off" placeholder="0" aria-describedby="bill20-error">
+          <output id="bill20-subtotal" for="bill20">$0.00</output>
+          <p class="error" id="bill20-error" hidden></p>
+        </div>
+        <div class="bill-row">
+          <label for="bill10">$10</label>
+          <span class="times" aria-hidden="true">×</span>
+          <input id="bill10" name="bill10" type="text" inputmode="numeric" autocomplete="off" placeholder="0" aria-describedby="bill10-error">
+          <output id="bill10-subtotal" for="bill10">$0.00</output>
+          <p class="error" id="bill10-error" hidden></p>
+        </div>
+        <div class="bill-row">
+          <label for="bill5">$5</label>
+          <span class="times" aria-hidden="true">×</span>
+          <input id="bill5" name="bill5" type="text" inputmode="numeric" autocomplete="off" placeholder="0" aria-describedby="bill5-error">
+          <output id="bill5-subtotal" for="bill5">$0.00</output>
+          <p class="error" id="bill5-error" hidden></p>
+        </div>
+        <div class="bills-total"><span>지폐 합계 / Total Bills</span><output id="bills-total">$0.00</output></div>
+      </section>
+
+      <section>
+        <h2>수표 / Cheques</h2>
+        <div class="field">
+          <label for="chequeCount">수표 개수 / Number of Cheques Received</label>
+          <input id="chequeCount" name="chequeCount" type="text" inputmode="numeric" autocomplete="off" placeholder="0" aria-describedby="chequeCount-error">
+          <p class="error" id="chequeCount-error" hidden></p>
+        </div>
+        <div class="field">
+          <label for="chequeAmount">수표 총액 / Total Cheque Amount ($)</label>
+          <input id="chequeAmount" name="chequeAmount" type="text" inputmode="decimal" autocomplete="off" placeholder="0.00" aria-describedby="chequeAmount-error">
+          <p class="error" id="chequeAmount-error" hidden></p>
+        </div>
+      </section>
+
+      <section>
+        <h2>계수 위원 / Counters</h2>
+        <div class="field">
+          <label for="counter1">헌금 계수 위원 1 <span class="required">(필수 / required)</span></label>
+          <input id="counter1" name="counter1" type="text" autocomplete="off" maxlength="100" required aria-describedby="counter1-error">
+          <p class="error" id="counter1-error" hidden></p>
+        </div>
+        <div class="field">
+          <label for="counter2">헌금 계수 위원 2 <span class="optional">(선택 / optional)</span></label>
+          <input id="counter2" name="counter2" type="text" autocomplete="off" maxlength="100" aria-describedby="counter2-error">
+          <p class="error" id="counter2-error" hidden></p>
+        </div>
+      </section>
+
+      <div class="total-bar">
+        <div>
+          <div class="total-label">헌금 총액 / Total Offering</div>
+          <output id="total">$0.00</output>
+          <p class="error" id="total-error" hidden></p>
+        </div>
+        <button id="submit" type="button">제출 / Submit</button>
+      </div>
+    </form>
+  </main>
+
+  <dialog id="duplicate-dialog" aria-labelledby="duplicate-title">
+    <h2 id="duplicate-title">같은 날짜의 기록이 있습니다 / Date already recorded</h2>
+    <p id="duplicate-text"></p>
+    <div class="dialog-buttons">
+      <button id="duplicate-cancel" type="button" class="secondary">취소 / Cancel</button>
+      <button id="duplicate-confirm" type="button">추가로 저장 / Save another</button>
+    </div>
+  </dialog>
+
+  <script src="offering.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
